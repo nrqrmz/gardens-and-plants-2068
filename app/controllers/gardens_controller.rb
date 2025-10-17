@@ -8,6 +8,10 @@ class GardensController < ApplicationController
 
   # GET /gardens/1
   def show
+    # a new plant instance for the simple form for
+    @plant = Plant.new
+    # all the plants that belong the the @garden
+    @plants = @garden.plants
   end
 
   # GET /gardens/new
@@ -46,7 +50,7 @@ class GardensController < ApplicationController
   end
 
   private
-  
+
   # Use callbacks to share common setup or constraints between actions.
   def set_garden
     @garden = Garden.find(params[:id])
